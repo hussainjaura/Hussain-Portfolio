@@ -57,7 +57,7 @@ export default function Nav() {
       <div className="nav-inner">
         {/* my name on the left, takes you back to the top: */}
         <a href="#top" className="wordmark" onClick={(e) => go(e, 'top')} aria-label="back to top">
-          {profile.name}<span className="dot">.</span>
+          {profile.shortName}<span className="dot">.</span>
         </a>
         {/* page links and the resume button: */}
         <nav className="nav-links" aria-label="sections">

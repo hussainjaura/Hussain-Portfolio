@@ -441,6 +441,7 @@ em { font-style: italic; color: var(--accent); font-weight: inherit; }
 }
 .footer-email:hover::after { transform: scaleX(1); }
 .footer-bottom {
+  position: relative; z-index: 1;
   max-width: var(--max); margin: 0 auto; padding: 24px var(--pad);
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
   color: rgba(255, 255, 255, 0.55);
@@ -454,6 +455,8 @@ em { font-style: italic; color: var(--accent); font-weight: inherit; }
   font-size: 15.5vw; white-space: nowrap; text-align: center;
   color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
   padding-bottom: 1vw; user-select: none;
+  /* just decoration, so clicks go through to the links above it: */
+  pointer-events: none;
 }
 
 /* ---------- contact popup ---------- */

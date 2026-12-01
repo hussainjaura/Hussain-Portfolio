@@ -37,8 +37,12 @@ export const resumeScroll = () => lenis?.start()
 
 // scroll somewhere smoothly, falls back to the browser if lenis is off:
 export function scrollToTarget(target) {
+  // 0 means the very top of the page:
+  if (target === 0) {
+    if (lenis) return lenis.scrollTo(0)
+    return window.scrollTo({ top: 0 })
+  }
   if (lenis) return lenis.scrollTo(target, { offset: -72 })
   const el = typeof target === 'string' ? document.querySelector(target) : target
-  if (el === 0 || target === 0) return window.scrollTo({ top: 0 })
   el?.scrollIntoView()
 }

@@ -2,6 +2,8 @@
 export const profile = {
   // my name, role and the intro on the main page:
   name: 'Hussain',
+  // the name in the top left of the nav:
+  shortName: 'Hussain Jaura',
   fullName: 'Muhammad Hussain Jaura',
   role: 'Full Stack Software Engineer',
   headline: 'Turning ideas into fast, reliable web apps with Full Stack Engineering',
