@@ -1,37 +1,51 @@
 // the bits this section needs:
-import Heading from './Heading.jsx'
-import TiltCard from './TiltCard.jsx'
+import SectionHead from './SectionHead.jsx'
 import { projects, profile } from '../data.js'
-import { GithubIcon, ExternalIcon } from './Icons.jsx'
+import { GithubIcon, ArrowUpRight } from './Icons.jsx'
 
-// projects section with a card for each one:
+// projects section, a big row for each one that fills black on hover:
 export default function Projects() {
   return (
     <section id="projects" className="section">
-      <Heading>Some of my notable <span className="grad">Projects...</span></Heading>
-      <div className="proj-grid">
-        {/* name, tech used and what the project does: */}
-        {projects.map((p) => (
-          <TiltCard key={p.name} className="proj-card reveal" max={7}>
-            <p className="proj-tag">{p.tag}</p>
-            <h3>{p.name}</h3>
-            <ul className="tags small-tags">
-              {p.tech.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-            <ul className="dot-list">
-              {p.points.map((pt) => <li key={pt}>{pt}</li>)}
-            </ul>
+      <SectionHead index="02" label="Projects" sub="My startup, internship work and university projects. Live demos where they are deployed, code for all of them.">
+        Things I've built.
+      </SectionHead>
+      <ol className="proj-list">
+        {projects.map((p, i) => (
+          <li key={p.name} className="proj reveal">
+            {/* number, name and what kind of project it is: */}
+            <span className="proj-num">{String(i + 1).padStart(2, '0')}</span>
+            <div className="proj-main">
+              <p className="proj-tag">{p.tag}</p>
+              <h3 className="proj-name">{p.name}</h3>
+              <ul className="proj-points">
+                {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+              <ul className="chips">
+                {p.tech.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
             {/* code and live demo links if they exist: */}
             <div className="proj-links">
-              {p.repo && <a href={p.repo} target="_blank" rel="noreferrer"><GithubIcon /> Code</a>}
-              {p.live && <a href={p.live} target="_blank" rel="noreferrer"><ExternalIcon /> Live demo</a>}
+              {p.live && (
+                <a className="pill-link solid" href={p.live} target="_blank" rel="noreferrer">
+                  Live <ArrowUpRight />
+                </a>
+              )}
+              {p.repo && (
+                <a className="pill-link" href={p.repo} target="_blank" rel="noreferrer">
+                  <GithubIcon /> Code
+                </a>
+              )}
             </div>
-          </TiltCard>
+          </li>
         ))}
-      </div>
+      </ol>
       {/* button to see the rest on github: */}
-      <div className="center reveal">
-        <a className="btn btn-ghost" href={profile.socials.github} target="_blank" rel="noreferrer">See everything on GitHub</a>
+      <div className="proj-more reveal">
+        <a className="link-arrow" href={profile.socials.github} target="_blank" rel="noreferrer">
+          See everything on GitHub <ArrowUpRight />
+        </a>
       </div>
     </section>
   )

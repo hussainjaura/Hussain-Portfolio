@@ -10,8 +10,21 @@ export const profile = {
   // where i am and my email:
   location: 'Southampton, UK',
   email: 'hussainjaura10@gmail.com',
-  // my pic:
+  // my pic (the small square one):
   photo: 'me.jpg',
+  // the two pics for the split photo at the top, suit one and my coding setup one.
+  // if the coding pic isnt in the public folder yet it shows a black and white version instead:
+  photos: {
+    pro: 'me-portrait.webp',
+    coding: 'me-coding.webp',
+  },
+  // the two sides of the split photo:
+  sides: {
+    left: { label: 'engineer', text: 'Software Engineering student at Solent and ex-Co-op intern, building apps that are fast, tested and reliable.' },
+    right: { label: '<developer>', text: 'React, Node.js and AWS. Real auth, real databases and real deploys, written in clean code.' },
+  },
+  // short line about being open to work:
+  status: 'Open to full stack roles',
   // my cv pdf in the public folder, the resume buttons open it:
   cv: 'Hussain-Jaura-CV.pdf',
   // my social links, add youtube here when its ready:
@@ -21,6 +34,14 @@ export const profile = {
     youtube: '',
   },
 }
+
+// the numbers that count up under the intro:
+export const stats = [
+  { value: 8, suffix: ' mo', label: 'Software Engineer intern at Co-op' },
+  { value: 6, suffix: '+', label: 'Full stack projects built and shipped' },
+  { value: 93, suffix: '%', label: 'Highest mark on the full stack Theme Park assessment' },
+  { value: 1, suffix: 'st', label: 'First-Class average at Solent University' },
+]
 
 // my jobs, newest first:
 export const experience = [

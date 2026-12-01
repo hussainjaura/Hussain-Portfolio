@@ -1,7 +1,8 @@
 // react hooks, my info and the icons:
 import { useEffect, useState } from 'react'
 import { profile } from '../data.js'
-import { GithubIcon, LinkedinIcon, YoutubeIcon, MailIcon, CloseIcon, ExternalIcon } from './Icons.jsx'
+import { GithubIcon, LinkedinIcon, YoutubeIcon, MailIcon, CloseIcon, ArrowUpRight } from './Icons.jsx'
+import { pauseScroll, resumeScroll } from '../lib/motion.js'
 
 export default function ContactModal({ open, onClose }) {
   // state for the copy button and the message form:
@@ -18,9 +19,11 @@ export default function ContactModal({ open, onClose }) {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    pauseScroll()
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      resumeScroll()
     }
   }, [open, onClose])
 
@@ -72,15 +75,15 @@ export default function ContactModal({ open, onClose }) {
   ].filter(Boolean)
 
   return (
-    // dark background, clicking it closes the popup:
+    // see through background, clicking it closes the popup:
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal glass" role="dialog" aria-modal="true" aria-label="contact me" onClick={(e) => e.stopPropagation()}>
+      <div className="modal" data-lenis-prevent role="dialog" aria-modal="true" aria-label="contact me" onClick={(e) => e.stopPropagation()}>
         {/* the x button and the top bit with the green dot: */}
         <button className="modal-close" onClick={onClose} aria-label="close"><CloseIcon /></button>
 
         <div className="modal-head">
-          <span className="status-dot" /> <span className="muted small">Open to full stack roles · replies within a day</span>
-          <h2>Let's <span className="grad">talk</span></h2>
+          <p className="status"><span className="status-dot" /> Open to full stack roles · replies within a day</p>
+          <h2>Let's <em>talk.</em></h2>
         </div>
 
         {/* my email with a copy button: */}
@@ -99,7 +102,7 @@ export default function ContactModal({ open, onClose }) {
                 <strong>{l.label}</strong>
                 <small className="muted">{l.sub}</small>
               </span>
-              <ExternalIcon className="modal-link-arrow" />
+              <ArrowUpRight className="modal-link-arrow" />
             </a>
           ))}
         </div>
@@ -112,7 +115,7 @@ export default function ContactModal({ open, onClose }) {
           <input type="email" placeholder="Your email" value={from} onChange={(e) => setFrom(e.target.value)} required />
           <textarea placeholder="Hi Hussain, we'd love to chat about..." rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} required />
           {/* send button, cant click it again while its sending: */}
-          <button className={`btn btn-primary send-btn ${status}`} type="submit" disabled={status === 'sending'}>
+          <button className={`btn btn-dark send-btn ${status}`} type="submit" disabled={status === 'sending'}>
             {status === 'idle' && <MailIcon />} {label}
           </button>
         </form>

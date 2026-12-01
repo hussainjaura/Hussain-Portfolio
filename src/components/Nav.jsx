@@ -1,45 +1,78 @@
 // react, my info and the icons:
 import { useEffect, useState } from 'react'
 import { profile } from '../data.js'
-import { GithubIcon, LinkedinIcon, YoutubeIcon, MenuIcon, CloseIcon } from './Icons.jsx'
+import { MenuIcon, CloseIcon, ArrowUpRight } from './Icons.jsx'
+import { pauseScroll, resumeScroll, scrollToTarget } from '../lib/motion.js'
 
 // links at the top of the page:
-const links = ['Experience', 'Skills', 'Education', 'Projects', 'Certificates']
+const links = ['Experience', 'Projects', 'Skills', 'Education', 'Certificates']
 
 export default function Nav() {
-  // open is for the phone menu, scrolled is for the shadow:
+  // open is for the phone menu, scrolled adds the border, hidden tucks the nav away:
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { socials } = profile
+  const [hidden, setHidden] = useState(false)
   const cvUrl = profile.cv ? `${import.meta.env.BASE_URL}${profile.cv}` : '#contact'
 
-  // add a shadow to the nav once u scroll down a bit:
+  // nav hides when you scroll down and comes back when you scroll up:
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
+    let last = window.scrollY
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const y = window.scrollY
+      setScrolled(y > 20)
+      setHidden(y > 400 && y > last + 4)
+      if (y < last - 4 || y <= 400) setHidden(false)
+      last = y
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(check) }
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // stop the page scrolling behind the phone menu:
+  useEffect(() => {
+    if (!open) return
+    pauseScroll()
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      resumeScroll()
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  // close the menu first then glide to the section:
+  const go = (e, id) => {
+    e.preventDefault()
+    setOpen(false)
+    requestAnimationFrame(() => scrollToTarget(`#${id}`))
+  }
+
   return (
-    <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
+    <header className={`nav ${scrolled ? 'nav-scrolled' : ''} ${hidden && !open ? 'nav-hidden' : ''} ${open ? 'nav-open' : ''}`}>
       <div className="nav-inner">
-        {/* social icons on the left: */}
-        <div className="nav-socials">
-          <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="linkedin"><LinkedinIcon /></a>
-          <a href={socials.github} target="_blank" rel="noreferrer" aria-label="github"><GithubIcon /></a>
-          {socials.youtube && <a href={socials.youtube} target="_blank" rel="noreferrer" aria-label="youtube"><YoutubeIcon /></a>}
-        </div>
+        {/* my name on the left, takes you back to the top: */}
+        <a href="#top" className="wordmark" onClick={(e) => go(e, 'top')} aria-label="back to top">
+          {profile.name}<span className="dot">.</span>
+        </a>
         {/* page links and the resume button: */}
-        <nav className={`nav-links ${open ? 'open' : ''}`}>
-          {links.map((l) => (
-            <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</a>
+        <nav className="nav-links" aria-label="sections">
+          {links.map((l, i) => (
+            <a key={l} href={`#${l.toLowerCase()}`} onClick={(e) => go(e, l.toLowerCase())} style={{ '--i': i }}>
+              <span className="nav-num">0{i + 1}</span>
+              <span className="nav-text" data-text={l}>{l}</span>
+            </a>
           ))}
-          <a className="btn btn-glow" href={cvUrl} target={profile.cv ? '_blank' : undefined} rel="noreferrer" onClick={() => setOpen(false)}>
-            Resume
+          <a className="btn btn-dark btn-sm nav-cv" href={cvUrl} target={profile.cv ? '_blank' : undefined} rel="noreferrer" onClick={() => setOpen(false)}>
+            Resume <ArrowUpRight />
           </a>
         </nav>
         {/* burger button that only shows on phones: */}
-        <button className="menu-btn" aria-label="toggle menu" onClick={() => setOpen(!open)}>
+        <button className="menu-btn" aria-label={open ? 'close menu' : 'open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <CloseIcon /> : <MenuIcon />}
         </button>
       </div>

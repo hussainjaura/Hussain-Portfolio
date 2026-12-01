@@ -29,3 +29,13 @@ export const MenuIcon = (p) => (
 export const CloseIcon = (p) => (
   <svg {...base} {...p}><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
 )
+// arrows for buttons and links:
+export const ArrowUpRight = (p) => (
+  <svg {...base} {...p}><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
+)
+export const ArrowDown = (p) => (
+  <svg {...base} {...p}><line x1="12" y1="5" x2="12" y2="19" /><polyline points="19 12 12 19 5 12" /></svg>
+)
+export const ArrowRight = (p) => (
+  <svg {...base} {...p}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+)
