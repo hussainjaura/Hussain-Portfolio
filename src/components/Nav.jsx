@@ -45,37 +45,55 @@ export default function Nav() {
     }
   }, [open])
 
-  // close the menu first then glide to the section:
+  // close the menu first, turn scrolling back on, then glide to the section:
   const go = (e, id) => {
     e.preventDefault()
-    setOpen(false)
-    requestAnimationFrame(() => scrollToTarget(`#${id}`))
+    if (open) {
+      document.body.style.overflow = ''
+      resumeScroll()
+      setOpen(false)
+    }
+    requestAnimationFrame(() => scrollToTarget(id === 'top' ? 0 : `#${id}`))
   }
 
-  return (
-    <header className={`nav ${scrolled ? 'nav-scrolled' : ''} ${hidden && !open ? 'nav-hidden' : ''} ${open ? 'nav-open' : ''}`}>
-      <div className="nav-inner">
-        {/* my name on the left, takes you back to the top: */}
-        <a href="#top" className="wordmark" onClick={(e) => go(e, 'top')} aria-label="back to top">
-          {profile.shortName}<span className="dot">.</span>
+  // the section links, used in the top bar and in the phone menu:
+  const renderLinks = (tabbable) => (
+    <>
+      {links.map((l, i) => (
+        <a key={l} href={`#${l.toLowerCase()}`} onClick={(e) => go(e, l.toLowerCase())} style={{ '--i': i }} tabIndex={tabbable ? undefined : -1}>
+          <span className="nav-num">0{i + 1}</span>
+          <span className="nav-text" data-text={l}>{l}</span>
         </a>
-        {/* page links and the resume button: */}
-        <nav className="nav-links" aria-label="sections">
-          {links.map((l, i) => (
-            <a key={l} href={`#${l.toLowerCase()}`} onClick={(e) => go(e, l.toLowerCase())} style={{ '--i': i }}>
-              <span className="nav-num">0{i + 1}</span>
-              <span className="nav-text" data-text={l}>{l}</span>
-            </a>
-          ))}
-          <a className="btn btn-dark btn-sm nav-cv" href={cvUrl} target={profile.cv ? '_blank' : undefined} rel="noreferrer" onClick={() => setOpen(false)}>
-            Resume <ArrowUpRight />
+      ))}
+      <a className="btn btn-dark btn-sm nav-cv" href={cvUrl} target={profile.cv ? '_blank' : undefined} rel="noreferrer" onClick={() => setOpen(false)} tabIndex={tabbable ? undefined : -1}>
+        Resume <ArrowUpRight />
+      </a>
+    </>
+  )
+
+  return (
+    <>
+      <header className={`nav ${scrolled ? 'nav-scrolled' : ''} ${hidden && !open ? 'nav-hidden' : ''} ${open ? 'nav-open' : ''}`}>
+        <div className="nav-inner">
+          {/* my name on the left, takes you back to the top: */}
+          <a href="#top" className="wordmark" onClick={(e) => go(e, 'top')} aria-label="back to top">
+            {profile.shortName}<span className="dot">.</span>
           </a>
-        </nav>
-        {/* burger button that only shows on phones: */}
-        <button className="menu-btn" aria-label={open ? 'close menu' : 'open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <CloseIcon /> : <MenuIcon />}
-        </button>
-      </div>
-    </header>
+          {/* page links and the resume button (big screens): */}
+          <nav className="nav-links" aria-label="sections">
+            {renderLinks(true)}
+          </nav>
+          {/* burger button that only shows on phones: */}
+          <button className="menu-btn" aria-label={open ? 'close menu' : 'open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </header>
+      {/* full screen menu on phones. it sits outside the header on purpose,
+          otherwise the header's blur effect squashes it into the top bar: */}
+      <nav id="mobile-menu" className={`mobile-menu ${open ? 'open' : ''}`} aria-label="menu" aria-hidden={!open} data-lenis-prevent>
+        {renderLinks(open)}
+      </nav>
+    </>
   )
 }
