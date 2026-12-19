@@ -148,6 +148,19 @@ export const projects = [
     live: 'https://main.dnt23tyab05fu.amplifyapp.com',
   },
   {
+    // visa sponsorship checker for international students:
+    name: 'GetSponsoredUK',
+    tag: 'Personal project',
+    tech: ['React', 'Vite', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'AWS Lambda', 'AWS Amplify', 'Jest'],
+    points: [
+      'Helps international students check in seconds if a UK job could sponsor a Skilled Worker visa.',
+      'Searches the Home Office sponsor register with fuzzy matching, so typos still find the company.',
+      'Reads a pasted job ad, checks the role and salary rules and gives a plain-English verdict.',
+    ],
+    live: 'https://main.d38472lvwvu7iu.amplifyapp.com',
+    repo: 'https://github.com/hussainjaura/GetSponsoredUK',
+  },
+  {
     // halal food finder app:
     name: 'HalalNearMe',
     tag: 'Personal project',
