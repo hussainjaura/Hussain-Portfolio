@@ -145,7 +145,7 @@ export const projects = [
       'Term declarations, employer acknowledgements and an audit log that cant be changed.',
       'Checks weekly hour limits, flags violations and exports PDF audit packs.',
     ],
-    repo: 'https://github.com/hussainjaura/Hours-Tracker',
+    live: 'https://main.dnt23tyab05fu.amplifyapp.com',
   },
   {
     // halal food finder app:
